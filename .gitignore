@@ -68,3 +68,4 @@ node_modules/
 # Build output and dependencies
 node_modules/
 dist/
+scripts/mockups/.tmp/

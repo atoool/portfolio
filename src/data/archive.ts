@@ -1,4 +1,5 @@
-// Generated from the previous site's project archive. Images are web-sized copies in /public/img.
+// Generated from the previous site's project archive. Screens come from scripts/mockups (see src/data/screens.ts).
+import { screens } from './screens';
 export type ArchiveProject = { id: string; name: string; images: string[] };
 export type ArchiveCategory = { id: string; name: string; items: ArchiveProject[] };
 
@@ -10,227 +11,92 @@ export const archive: ArchiveCategory[] = [
       {
         "id": "vcare-app-car-wash",
         "name": "VCare app car wash",
-        "images": [
-          "/img/vcare/34.webp",
-          "/img/vcare/1.webp",
-          "/img/vcare/2.webp",
-          "/img/vcare/3.webp",
-          "/img/vcare/4.webp",
-          "/img/vcare/5.webp",
-          "/img/vcare/6.webp",
-          "/img/vcare/7.webp",
-          "/img/vcare/8.webp",
-          "/img/vcare/9.webp",
-          "/img/vcare/10.webp",
-          "/img/vcare/11.webp",
-          "/img/vcare/12.webp",
-          "/img/vcare/13.webp",
-          "/img/vcare/14.webp",
-          "/img/vcare/15.webp",
-          "/img/vcare/16.webp",
-          "/img/vcare/17.webp",
-          "/img/vcare/18.webp",
-          "/img/vcare/19.webp",
-          "/img/vcare/20.webp",
-          "/img/vcare/21.webp",
-          "/img/vcare/22.webp",
-          "/img/vcare/23.webp",
-          "/img/vcare/24.webp",
-          "/img/vcare/25.webp",
-          "/img/vcare/26.webp",
-          "/img/vcare/27.webp",
-          "/img/vcare/29.webp",
-          "/img/vcare/30.webp",
-          "/img/vcare/31.webp",
-          "/img/vcare/32.webp",
-          "/img/vcare/33.webp",
-          "/img/vcare/34.webp",
-          "/img/vcare/35.webp",
-          "/img/vcare/36.webp",
-          "/img/vcare/37.webp",
-          "/img/vcare/38.webp",
-          "/img/vcare/39.webp",
-          "/img/vcare/40.webp",
-          "/img/vcare/41.webp",
-          "/img/vcare/42.webp",
-          "/img/vcare/43.webp",
-          "/img/vcare/44.webp",
-          "/img/vcare/45.webp",
-          "/img/vcare/46.webp"
-        ]
+        "images": screens["vcare-app-car-wash"] ?? []
       },
       {
         "id": "intermittent-fasting-app",
         "name": "Intermittent Fasting App",
-        "images": [
-          "/img/fasting-rstream1.webp",
-          "/img/fasting-rstream2.webp",
-          "/img/fasting-rstream3.webp",
-          "/img/fasting-rstream4.webp",
-          "/img/fasting-rstream5.webp",
-          "/img/fasting-rstream6.webp"
-        ]
+        "images": screens["intermittent-fasting-app"] ?? []
       },
       {
         "id": "nesto-pick-and-pack-app",
         "name": "Nesto: Pick and pack app",
-        "images": []
+        "images": screens["nesto-pick-and-pack-app"] ?? []
       },
       {
         "id": "nesto-special-worker-app",
         "name": "Nesto: Special worker app",
-        "images": []
+        "images": screens["nesto-special-worker-app"] ?? []
       },
       {
         "id": "buy-me-a-coffee",
         "name": "Buy Me a Coffee",
-        "images": [
-          "/img/bmc1.webp",
-          "/img/bmc2.webp",
-          "/img/bmc3.webp"
-        ]
+        "images": screens["buy-me-a-coffee"] ?? []
       },
       {
         "id": "voicenotes-ai",
         "name": "Voicenotes:AI",
-        "images": [
-          "/img/vn2.webp",
-          "/img/vn1.webp",
-          "/img/vn3.webp",
-          "/img/vn4.webp"
-        ]
+        "images": screens["voicenotes-ai"] ?? []
       },
       {
         "id": "learn-piano-beginner-tutorial",
         "name": "Learn Piano: Beginner Tutorial",
-        "images": [
-          "/img/piano1.webp",
-          "/img/piano2.webp",
-          "/img/piano3.webp",
-          "/img/piano4.webp",
-          "/img/piano5.webp"
-        ]
+        "images": screens["learn-piano-beginner-tutorial"] ?? []
       },
       {
         "id": "relax-meditation-sleep-coach",
         "name": "Relax Meditation: Sleep Coach",
-        "images": [
-          "/img/med1.webp",
-          "/img/med2.webp",
-          "/img/med3.webp",
-          "/img/med4.webp",
-          "/img/med5.webp",
-          "/img/med6.webp",
-          "/img/med7.webp",
-          "/img/med8.webp",
-          "/img/med9.webp"
-        ]
+        "images": screens["relax-meditation-sleep-coach"] ?? []
       },
       {
         "id": "fasting-tracker",
         "name": "Fasting Tracker",
-        "images": [
-          "/img/fasting-riafy1.webp",
-          "/img/fasting-riafy2.webp",
-          "/img/fasting-riafy3.webp",
-          "/img/fasting-riafy4.webp",
-          "/img/fasting-riafy5.webp",
-          "/img/fasting-riafy6.webp"
-        ]
+        "images": screens["fasting-tracker"] ?? []
       },
       {
         "id": "30-day-fitness-workout-ios",
         "name": "30 Day fitness workout iOS",
-        "images": [
-          "/img/30day1.webp",
-          "/img/30day2.webp",
-          "/img/30day3.webp",
-          "/img/30day4.webp",
-          "/img/30day5.webp",
-          "/img/30day6.webp"
-        ]
+        "images": screens["30-day-fitness-workout-ios"] ?? []
       },
       {
         "id": "mindfulness-coach-relax-calm",
         "name": "Mindfulness Coach: Relax, Calm",
-        "images": [
-          "/img/Mindful1.webp",
-          "/img/Mindful2.webp",
-          "/img/Mindful3.webp",
-          "/img/Mindful4.webp",
-          "/img/Mindful5.webp"
-        ]
+        "images": screens["mindfulness-coach-relax-calm"] ?? []
       },
       {
         "id": "quit-smoking",
         "name": "Quit smoking",
-        "images": [
-          "/img/smoking1.webp",
-          "/img/smoking2.webp",
-          "/img/smoking3.webp",
-          "/img/smoking4.webp"
-        ]
+        "images": screens["quit-smoking"] ?? []
       },
       {
         "id": "diy-art-and-craft-course",
         "name": "DIY Art and Craft Course",
-        "images": [
-          "/img/craft1.webp",
-          "/img/craft2.webp",
-          "/img/craft3.webp",
-          "/img/craft4.webp"
-        ]
+        "images": screens["diy-art-and-craft-course"] ?? []
       },
       {
         "id": "nursery-rhymes",
         "name": "Nursery rhymes",
-        "images": [
-          "/img/nursery1.webp",
-          "/img/nursery2.webp",
-          "/img/nursery3.webp",
-          "/img/nursery4.webp"
-        ]
+        "images": screens["nursery-rhymes"] ?? []
       },
       {
         "id": "workout-for-weight-loss",
         "name": "Workout for weight-loss",
-        "images": [
-          "/img/workout1.webp",
-          "/img/workout2.webp",
-          "/img/workout3.webp",
-          "/img/workout4.webp",
-          "/img/workout5.webp",
-          "/img/workout6.webp"
-        ]
+        "images": screens["workout-for-weight-loss"] ?? []
       },
       {
         "id": "meditation-for-sleep",
         "name": "Meditation for Sleep",
-        "images": [
-          "/img/meditate1.webp",
-          "/img/meditate2.webp",
-          "/img/meditate3.webp",
-          "/img/meditate4.webp"
-        ]
+        "images": screens["meditation-for-sleep"] ?? []
       },
       {
         "id": "ar-indoor-navigation",
         "name": "AR indoor navigation",
-        "images": [
-          "/img/ar1.webp",
-          "/img/ar2.webp",
-          "/img/ar3.webp"
-        ]
+        "images": screens["ar-indoor-navigation"] ?? []
       },
       {
         "id": "bio-link-app",
         "name": "Bio Link app",
-        "images": [
-          "/img/biolink1.webp",
-          "/img/biolink2.webp",
-          "/img/biolink3.webp",
-          "/img/biolink4.webp"
-        ]
+        "images": screens["bio-link-app"] ?? []
       }
     ]
   },
@@ -241,66 +107,32 @@ export const archive: ArchiveCategory[] = [
       {
         "id": "uniqueautocorp-user-web-app",
         "name": "UniqueAutoCorp: User web app",
-        "images": [
-          "/img/uniqueuser0.webp",
-          "/img/uniqueuser1.png",
-          "/img/uniqueuser2.png",
-          "/img/uniqueuser3.png",
-          "/img/uniqueuser4.png",
-          "/img/uniqueuser5.png"
-        ]
+        "images": screens["uniqueautocorp-user-web-app"] ?? []
       },
       {
         "id": "uniqueautocorp-admin-console",
         "name": "UniqueAutoCorp: admin console",
-        "images": [
-          "/img/uniqueadmin0.webp",
-          "/img/uniqueadmin1.png",
-          "/img/uniqueadmin2.png",
-          "/img/uniqueadmin3.png",
-          "/img/uniqueadmin4.png",
-          "/img/uniqueadmin5.png"
-        ]
+        "images": screens["uniqueautocorp-admin-console"] ?? []
       },
       {
         "id": "app-listing-console",
         "name": "App listing console",
-        "images": [
-          "/img/store1.webp",
-          "/img/store2.webp",
-          "/img/store3.webp"
-        ]
+        "images": screens["app-listing-console"] ?? []
       },
       {
         "id": "pharma-app",
         "name": "Pharma app",
-        "images": [
-          "/img/pharma1.webp",
-          "/img/pharma2.webp",
-          "/img/pharma3.webp",
-          "/img/pharma5.webp",
-          "/img/pharma4.webp"
-        ]
+        "images": screens["pharma-app"] ?? []
       },
       {
         "id": "link-tree-like-web-app",
         "name": "Link tree like web app",
-        "images": [
-          "/img/linktr1.webp",
-          "/img/linktr2.webp",
-          "/img/linktr3.webp",
-          "/img/linktr4.webp"
-        ]
+        "images": screens["link-tree-like-web-app"] ?? []
       },
       {
         "id": "indoor-map-dashboard",
         "name": "Indoor map dashboard",
-        "images": [
-          "/img/indoorDash1.webp",
-          "/img/indoorDash2.webp",
-          "/img/indoorDash3.webp",
-          "/img/indoorDash4.webp"
-        ]
+        "images": screens["indoor-map-dashboard"] ?? []
       }
     ]
   },
@@ -311,15 +143,12 @@ export const archive: ArchiveCategory[] = [
       {
         "id": "web-scraping-with-node-js-python",
         "name": "Web scraping with Node.js/Python",
-        "images": [
-          "/img/store1.webp",
-          "/img/store2.webp"
-        ]
+        "images": screens["web-scraping-with-node-js-python"] ?? []
       },
       {
         "id": "translator-nodejs",
         "name": "Translator nodeJs",
-        "images": []
+        "images": screens["translator-nodejs"] ?? []
       }
     ]
   },
@@ -330,62 +159,62 @@ export const archive: ArchiveCategory[] = [
       {
         "id": "learn-piano",
         "name": "Learn piano",
-        "images": []
+        "images": screens["learn-piano"] ?? []
       },
       {
         "id": "learn-craft",
         "name": "Learn craft",
-        "images": []
+        "images": screens["learn-craft"] ?? []
       },
       {
         "id": "learn-nursery-rhymes",
         "name": "Learn nursery rhymes",
-        "images": []
+        "images": screens["learn-nursery-rhymes"] ?? []
       },
       {
         "id": "learn-mindfulness",
         "name": "Learn mindfulness",
-        "images": []
+        "images": screens["learn-mindfulness"] ?? []
       },
       {
         "id": "craft",
         "name": "Craft",
-        "images": []
+        "images": screens["craft"] ?? []
       },
       {
         "id": "piano",
         "name": "Piano",
-        "images": []
+        "images": screens["piano"] ?? []
       },
       {
         "id": "yoga",
         "name": "Yoga",
-        "images": []
+        "images": screens["yoga"] ?? []
       },
       {
         "id": "kids-craft",
         "name": "Kids craft",
-        "images": []
+        "images": screens["kids-craft"] ?? []
       },
       {
         "id": "paper-craft",
         "name": "Paper craft",
-        "images": []
+        "images": screens["paper-craft"] ?? []
       },
       {
         "id": "health-recipes",
         "name": "Health recipes",
-        "images": []
+        "images": screens["health-recipes"] ?? []
       },
       {
         "id": "drawing",
         "name": "Drawing",
-        "images": []
+        "images": screens["drawing"] ?? []
       },
       {
         "id": "keto",
         "name": "Keto",
-        "images": []
+        "images": screens["keto"] ?? []
       }
     ]
   },
@@ -396,12 +225,12 @@ export const archive: ArchiveCategory[] = [
       {
         "id": "invoice-app-using-electronjs",
         "name": "Invoice app using electronJs",
-        "images": []
+        "images": screens["invoice-app-using-electronjs"] ?? []
       },
       {
         "id": "trading-app-like-forex-basic-desktop-app",
         "name": "Trading app like forex basic desktop app",
-        "images": []
+        "images": screens["trading-app-like-forex-basic-desktop-app"] ?? []
       }
     ]
   },
@@ -412,28 +241,17 @@ export const archive: ArchiveCategory[] = [
       {
         "id": "laser-defender",
         "name": "Laser defender",
-        "images": [
-          "/img/galaxyfighter1.webp",
-          "/img/galaxyfighter2.webp",
-          "/img/galaxyfighter3.webp"
-        ]
+        "images": screens["laser-defender"] ?? []
       },
       {
         "id": "3d-runner-game",
         "name": "3D runner game",
-        "images": [
-          "/img/piraterunner1.webp",
-          "/img/piraterunner2.webp",
-          "/img/piraterunner3.webp"
-        ]
+        "images": screens["3d-runner-game"] ?? []
       },
       {
         "id": "basic-tutorial-apps-in-unity",
         "name": "Basic tutorial apps in unity",
-        "images": [
-          "/img/unitytutorial1.webp",
-          "/img/unitytutorial2.webp"
-        ]
+        "images": screens["basic-tutorial-apps-in-unity"] ?? []
       }
     ]
   },
@@ -444,47 +262,47 @@ export const archive: ArchiveCategory[] = [
       {
         "id": "aws-s3-ec2-amplify",
         "name": "AWS - s3, ec2, amplify",
-        "images": []
+        "images": screens["aws-s3-ec2-amplify"] ?? []
       },
       {
         "id": "firebase",
         "name": "Firebase",
-        "images": []
+        "images": screens["firebase"] ?? []
       },
       {
         "id": "heroku",
         "name": "Heroku",
-        "images": []
+        "images": screens["heroku"] ?? []
       },
       {
         "id": "github",
         "name": "GitHub",
-        "images": []
+        "images": screens["github"] ?? []
       },
       {
         "id": "netlify",
         "name": "Netlify",
-        "images": []
+        "images": screens["netlify"] ?? []
       },
       {
         "id": "tried-free-hosting-sites",
         "name": "Tried free hosting sites",
-        "images": []
+        "images": screens["tried-free-hosting-sites"] ?? []
       },
       {
         "id": "wordpress",
         "name": "Wordpress",
-        "images": []
+        "images": screens["wordpress"] ?? []
       },
       {
         "id": "appcenter-by-microsoft",
         "name": "AppCenter by Microsoft",
-        "images": []
+        "images": screens["appcenter-by-microsoft"] ?? []
       },
       {
         "id": "godaddy-domain-purchases-and-redirecting",
         "name": "GoDaddy - domain purchases and redirecting",
-        "images": []
+        "images": screens["godaddy-domain-purchases-and-redirecting"] ?? []
       }
     ]
   },
@@ -495,110 +313,107 @@ export const archive: ArchiveCategory[] = [
       {
         "id": "scripts-automation-for-phone-connecting-to-react-native",
         "name": "Scripts - automation for phone connecting to react native",
-        "images": []
+        "images": screens["scripts-automation-for-phone-connecting-to-react-native"] ?? []
       },
       {
         "id": "script-automation-for-build-apps-from-moulds",
         "name": "Script - automation for build apps from moulds",
-        "images": []
+        "images": screens["script-automation-for-build-apps-from-moulds"] ?? []
       },
       {
         "id": "streamy-app-watch-party",
         "name": "Streamy app - watch party",
-        "images": []
+        "images": screens["streamy-app-watch-party"] ?? []
       },
       {
         "id": "food-delivery-app",
         "name": "Food delivery app",
-        "images": []
+        "images": screens["food-delivery-app"] ?? []
       },
       {
         "id": "traveling-app",
         "name": "Traveling app",
-        "images": [
-          "/img/travel1.webp",
-          "/img/travel2.webp"
-        ]
+        "images": screens["traveling-app"] ?? []
       },
       {
         "id": "random-reels-like-app-content-from-youtube",
         "name": "Random reels like app content from YouTube",
-        "images": []
+        "images": screens["random-reels-like-app-content-from-youtube"] ?? []
       },
       {
         "id": "iframe-custom-player",
         "name": "Iframe custom player",
-        "images": []
+        "images": screens["iframe-custom-player"] ?? []
       },
       {
         "id": "rn-wear-token-bridge",
         "name": "Wear token bridge: React Native to WearOS native module",
-        "images": []
+        "images": screens["rn-wear-token-bridge"] ?? []
       },
       {
         "id": "rn-background-upload",
         "name": "Background upload: Android native module for recordings",
-        "images": []
+        "images": screens["rn-background-upload"] ?? []
       },
       {
         "id": "rn-theme-preference",
         "name": "Theme preference: native theme and nav-bar module",
-        "images": []
+        "images": screens["rn-theme-preference"] ?? []
       },
       {
         "id": "rn-ime-bridge",
         "name": "IME bridge: React Native to Android dictation keyboard",
-        "images": []
+        "images": screens["rn-ime-bridge"] ?? []
       },
       {
         "id": "rn-share-receiver",
         "name": "Share receiver: Android share-intent native module",
-        "images": []
+        "images": screens["rn-share-receiver"] ?? []
       },
       {
         "id": "rn-mic-availability",
         "name": "Mic availability: Android microphone state module",
-        "images": []
+        "images": screens["rn-mic-availability"] ?? []
       },
       {
         "id": "rn-audio-duration",
         "name": "Audio duration: native Android audio length module",
-        "images": []
+        "images": screens["rn-audio-duration"] ?? []
       },
       {
         "id": "rn-native-recorder",
         "name": "Native recorder: Android foreground-service WAV recorder",
-        "images": []
+        "images": screens["rn-native-recorder"] ?? []
       },
       {
         "id": "react-native-ftp-connection-library",
         "name": "React native ftp connection library",
-        "images": []
+        "images": screens["react-native-ftp-connection-library"] ?? []
       },
       {
         "id": "react-native-media-list-for-gallery-fetching-from-devices",
         "name": "React native media list for gallery fetching from devices",
-        "images": []
+        "images": screens["react-native-media-list-for-gallery-fetching-from-devices"] ?? []
       },
       {
         "id": "react-native-net-connectivity-plugin",
         "name": "React native net connectivity plugin",
-        "images": []
+        "images": screens["react-native-net-connectivity-plugin"] ?? []
       },
       {
         "id": "react-native-vlc-player-modified-plugin",
         "name": "React native vlc player modified plugin",
-        "images": []
+        "images": screens["react-native-vlc-player-modified-plugin"] ?? []
       },
       {
         "id": "webrtc-integrations",
         "name": "WebRTC integrations",
-        "images": []
+        "images": screens["webrtc-integrations"] ?? []
       },
       {
         "id": "socket-io-integrations",
         "name": "Socket.IO integrations",
-        "images": []
+        "images": screens["socket-io-integrations"] ?? []
       }
     ]
   }
