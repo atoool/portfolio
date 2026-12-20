@@ -48,6 +48,7 @@ export const builds: BuildApp[] = [
       { t: 'Growth and product analytics', tech: ['PostHog', 'AppsFlyer', 'Firebase Analytics', 'Facebook SDK', 'TikTok SDK', 'Apple Search Ads'], ev: 'package.json' },
       { t: 'Crash reporting, global error handling, ANR and crash fixes', tech: ['Sentry', 'Kotlin'], ev: 'Sentry Gradle plugin, appLogger' },
       { t: 'Releases with cloud builds and over-the-air updates; native setup automated at prebuild', tech: ['EAS Build', 'EAS Update', 'Expo Config Plugins'], ev: 'eas.json, plugins/' },
+      { t: 'Expo SDK upgrades and the move to React Native’s New Architecture', tech: ['Expo SDK', 'New Architecture', 'Kotlin'], ev: 'package.json, app.json, plugins/' },
       { t: 'Dark mode, switchable app icons, themed Android navigation bar', tech: ['Expo Modules', 'Kotlin'], ev: 'packages/theme-preference, expo-dynamic-app-icon' },
       { t: 'Unit tests for audio and recording logic', tech: ['Jest'], ev: 'jest.utils.config.js, src/app/__tests__' },
     ],
@@ -117,6 +118,7 @@ export const builds: BuildApp[] = [
       { t: 'Push notifications that open the right screen', tech: ['Expo Notifications', 'Deep links'], ev: 'notification API' },
       { t: 'Version check, soft updates, OTA updates, in-app review, remote config', tech: ['EAS Update', 'Firebase Remote Config', 'Store Review'], ev: 'version check, expo-updates' },
       { t: 'Error boundary and offline handling', tech: ['NetInfo'], ev: 'error boundary commit' },
+      { t: 'Expo SDK upgrades and the move to React Native’s New Architecture, with pinned cloud build images', tech: ['Expo SDK', 'New Architecture', 'EAS Build'], ev: 'eas.json, SDK 57 commits' },
     ],
   },
   {

@@ -1,22 +1,86 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import AnimatedContent from '@/components/reactbits/AnimatedContent';
 import SpotlightCard from '@/components/reactbits/SpotlightCard';
 import { beyond, builds, type BuildApp } from '@/data/builds';
 import { useCanHover } from '@/lib/hooks';
 
 const MAIN = new Set(['voicenotes', 'bmc', 'bmc-web', 'biolink', 'pairplay', 'windock']);
-const TOOLBOX_PREVIEW = 24;
+// The headline tools recruiters search for. Each one also matches the more specific
+// chips listed with it, so "Firebase" finds Remote Config, App Check and the rest.
+type Headline = { name: string; also?: string[] };
+const groups: { label: string; tools: Headline[] }[] = [
+  {
+    label: 'Mobile',
+    tools: [
+      { name: 'React Native' },
+      { name: 'Expo', also: ['Expo SDK', 'Expo Router', 'Expo Notifications', 'expo-audio', 'expo-video', 'expo-print', 'expo-secure-store', 'expo-sqlite', 'expo-localization', 'Document Picker', 'Media Library', 'Store Review', 'WebBrowser'] },
+      { name: 'TypeScript' },
+      { name: 'New Architecture' },
+      { name: 'Reanimated', also: ['Gesture Handler', 'Lottie'] },
+      { name: 'React Query' },
+      { name: 'Redux Toolkit', also: ['Redux Persist', 'MobX'] },
+    ],
+  },
+  {
+    label: 'Native',
+    tools: [
+      { name: 'Kotlin', also: ['Foreground Service', 'AudioRecord', 'MediaCodec', 'MediaMuxer', 'WorkManager', 'Android IME', 'Android Intents', 'App Widgets', 'OkHttp', 'Room'] },
+      { name: 'Swift', also: ['Objective-C', 'AVFoundation', 'Keychain', 'Share Extension', 'App Groups'] },
+      { name: 'SwiftUI' },
+      { name: 'Jetpack Compose' },
+      { name: 'Expo Modules', also: ['Expo Config Plugins'] },
+      { name: 'Wear OS', also: ['Wear Tiles', 'Complications', 'Data Layer API'] },
+      { name: 'Android TV', also: ['D-pad focus'] },
+      { name: 'ARKit / ARCore', also: ['ARKit', 'ARCore', 'AR'] },
+    ],
+  },
+  {
+    label: 'Realtime and backend',
+    tools: [
+      { name: 'WebSocket' },
+      { name: 'WebRTC' },
+      { name: 'Agora' },
+      { name: 'ffmpeg-kit' },
+      { name: 'Firebase', also: ['Firebase Analytics', 'Firebase App Check', 'Firebase Cloud Messaging', 'Firebase Performance', 'Firebase Realtime Database', 'Firebase Remote Config'] },
+      { name: 'Node.js' },
+      { name: 'REST APIs', also: ['REST', 'Webhooks', 'Axios', 'Streaming API'] },
+      { name: 'PHP', also: ['CodeIgniter'] },
+    ],
+  },
+  {
+    label: 'Payments and sign-in',
+    tools: [
+      { name: 'RevenueCat' },
+      { name: 'In-app purchases', also: ['StoreKit', 'Google Play Billing', 'Superwall', 'Recurring payments', 'Payment gateway', 'Payoneer'] },
+      { name: 'OAuth and social sign-in', also: ['OAuth', 'Google Sign-In', 'Sign in with Apple', 'Facebook SDK', 'JWT'] },
+    ],
+  },
+  {
+    label: 'Tooling and quality',
+    tools: [
+      { name: 'EAS Build / Update', also: ['EAS Build', 'EAS Update', 'EAS Submit'] },
+      { name: 'Sentry' },
+      { name: 'PostHog', also: ['AppsFlyer'] },
+      { name: 'Jest' },
+      { name: 'XCTest', also: ['XCUITest'] },
+      { name: 'Tailwind CSS' },
+      { name: 'Accessibility' },
+    ],
+  },
+];
 
-const usesTool = (a: BuildApp, t: string) => a.stack.includes(t) || a.items.some((it) => it.tech.includes(t));
+const headlines = groups.flatMap((g) => g.tools);
+const headlineOf = new Map<string, string>();
+for (const h of headlines) for (const t of [h.name, ...(h.also ?? [])]) headlineOf.set(t, h.name);
+/** The chips a filter matches: a headline and everything it covers, or one specific chip. */
+const matchSet = (f: string) => {
+  const h = headlines.find((x) => x.name === f);
+  return new Set(h ? [h.name, ...(h.also ?? [])] : [f]);
+};
+const usesTool = (a: BuildApp, set: Set<string>) => a.stack.some((t) => set.has(t)) || a.items.some((it) => it.tech.some((t) => set.has(t)));
+const appCount = new Map(headlines.map((h) => [h.name, builds.filter((a) => usesTool(a, matchSet(h.name))).length]));
 
-// Every tool, by how many apps use it.
-const tools = (() => {
-  const apps = new Map<string, Set<string>>();
-  for (const a of builds) for (const t of [...a.stack, ...a.items.flatMap((it) => it.tech)]) apps.set(t, (apps.get(t) ?? new Set()).add(a.id));
-  return [...apps.entries()].map(([name, ids]) => ({ name, n: ids.size })).sort((a, b) => b.n - a.n || a.name.localeCompare(b.name));
-})();
-
-function Tech({ items, active, onPick }: { items: string[]; active: string | null; onPick: (t: string) => void }) {
+function Tech({ items, active, onPick }: { items: string[]; active: Set<string> | null; onPick: (t: string) => void }) {
   return (
     <span className="mt-2 flex flex-wrap gap-1.5">
       {items.map((t) => (
@@ -24,9 +88,9 @@ function Tech({ items, active, onPick }: { items: string[]; active: string | nul
           key={t}
           type="button"
           onClick={() => onPick(t)}
-          aria-pressed={active === t}
+          aria-pressed={!!active?.has(t)}
           className={`rounded-full border px-2 py-0.5 font-mono text-[10.5px] leading-5 transition-colors ${
-            active === t ? 'border-signal bg-signal text-ink' : 'border-white/12 text-muted hover:border-signal/50 hover:text-signal-text'
+            active?.has(t) ? 'border-signal bg-signal text-ink' : 'border-white/12 text-muted hover:border-signal/50 hover:text-signal-text'
           }`}
         >
           {t}
@@ -36,9 +100,25 @@ function Tech({ items, active, onPick }: { items: string[]; active: string | nul
   );
 }
 
-function AppCard({ app, active, onPick, onOpen, compact }: { app: BuildApp; active: string | null; onPick: (t: string) => void; onOpen: (a: BuildApp) => void; compact?: boolean }) {
+function ToolChip({ name, n, on, onClick }: { name: string; n: number; on: boolean; onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-pressed={on}
+      className={`shrink-0 whitespace-nowrap rounded-full border px-3 py-1 font-mono text-[12px] transition-colors ${
+        on ? 'border-signal bg-signal text-ink' : 'border-white/15 text-soft hover:border-signal/60 hover:text-signal-text'
+      }`}
+    >
+      {name}
+      <span className={`ml-1.5 ${on ? 'text-ink/60' : 'text-muted'}`}>{n}</span>
+    </button>
+  );
+}
+
+function AppCard({ app, active, label, onPick, onOpen, compact }: { app: BuildApp; active: Set<string> | null; label: string | null; onPick: (t: string) => void; onOpen: (a: BuildApp) => void; compact?: boolean }) {
   const hover = useCanHover();
-  const matched = active ? app.items.filter((it) => it.tech.includes(active)) : [];
+  const matched = active ? app.items.filter((it) => it.tech.some((t) => active.has(t))) : [];
   const shown = matched.length ? matched : app.top.map((i) => app.items[i]);
   const dim = active !== null && !usesTool(app, active);
   const body = (
@@ -53,12 +133,12 @@ function AppCard({ app, active, onPick, onOpen, compact }: { app: BuildApp; acti
       {!compact && (
         <p className="mt-3 font-mono text-[12px] text-signal-text">
           {app.stack.map((t, i) => (
-            <span key={t}>{i > 0 && ' · '}<span className={active === t ? 'rounded bg-signal px-1 text-ink' : ''}>{t}</span></span>
+            <span key={t}>{i > 0 && ' · '}<span className={active?.has(t) ? 'rounded bg-signal px-1 text-ink' : ''}>{t}</span></span>
           ))}
         </p>
       )}
       {dim ? (
-        <p className="mt-4 text-sm text-muted">No {active} here.</p>
+        <p className="mt-4 text-sm text-muted">No {label} here.</p>
       ) : (
         <ul className="m-0 mt-4 list-none space-y-3.5 p-0">
           {shown.map((it) => (
@@ -84,7 +164,7 @@ function AppCard({ app, active, onPick, onOpen, compact }: { app: BuildApp; acti
   );
 }
 
-function AllDialog({ app, active, onPick, onClose }: { app: BuildApp | null; active: string | null; onPick: (t: string) => void; onClose: () => void }) {
+function AllDialog({ app, active, onPick, onClose }: { app: BuildApp | null; active: Set<string> | null; onPick: (t: string) => void; onClose: () => void }) {
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const d = ref.current;
@@ -127,20 +207,18 @@ function AllDialog({ app, active, onPick, onClose }: { app: BuildApp | null; act
 }
 
 export default function UnderTheHood() {
-  const [active, setActive] = useState<string | null>(null);
-  const [allTools, setAllTools] = useState(false);
+  const [filter, setFilter] = useState<string | null>(null);
   const [open, setOpen] = useState<BuildApp | null>(null);
   const sectionRef = useRef<HTMLElement>(null);
 
-  const pick = (t: string) => setActive((cur) => (cur === t ? null : t));
-  const base = allTools ? tools : tools.slice(0, TOOLBOX_PREVIEW);
-  const picked = tools.find((t) => t.name === active);
-  // The picked tool goes first, so it stays in view in the one-row strip on phones.
-  const visibleTools = picked ? [picked, ...base.filter((t) => t !== picked)] : base;
-  const hits = useMemo(() => {
-    if (!active) return null;
-    return builds.filter((a) => usesTool(a, active)).length;
-  }, [active]);
+  // A chip on a feature line selects its headline tool when it has one.
+  const pick = (t: string) => {
+    const f = headlineOf.get(t) ?? t;
+    setFilter((cur) => (cur === f ? null : f));
+  };
+  const active = useMemo(() => (filter ? matchSet(filter) : null), [filter]);
+  const hits = useMemo(() => (active ? builds.filter((a) => usesTool(a, active)).length : null), [active]);
+  const extra = filter && !appCount.has(filter) ? filter : null;
 
   const main = builds.filter((a) => MAIN.has(a.id));
   const more = builds.filter((a) => !MAIN.has(a.id));
@@ -158,51 +236,43 @@ export default function UnderTheHood() {
 
         <div className="sticky top-[68px] z-20 -mx-5 mt-12 border-y border-white/10 bg-ink/90 px-5 py-3 backdrop-blur-md md:static md:mx-0 md:rounded-[22px] md:border md:bg-card/60 md:p-5">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <p className="eyebrow !text-muted">Toolbox · {tools.length} tools · number of apps</p>
+            <p className="eyebrow !text-muted">Toolbox · tap a tool · number of apps</p>
             <p aria-live="polite" className="font-mono text-[12px] text-soft">
               {hits !== null ? (
                 <>
-                  {active}: used in {hits} {hits === 1 ? 'app' : 'apps'}
-                  <button type="button" onClick={() => setActive(null)} className="ml-3 text-signal-soft underline-offset-4 hover:underline">Clear</button>
+                  {filter}: used in {hits} {hits === 1 ? 'app' : 'apps'}
+                  <button type="button" onClick={() => setFilter(null)} className="ml-3 text-signal-soft underline-offset-4 hover:underline">Clear</button>
                 </>
               ) : (
                 'Pick a tool'
               )}
             </p>
           </div>
-          <div className="-mx-5 mt-3 flex gap-1.5 overflow-x-auto px-5 [scrollbar-width:none] md:mx-0 md:flex-wrap md:overflow-visible md:px-0">
-            {visibleTools.map(({ name, n }) => (
-              <button
-                key={name}
-                type="button"
-                onClick={() => pick(name)}
-                aria-pressed={active === name}
-                className={`shrink-0 rounded-full border px-3 py-1 font-mono text-[12px] transition-colors ${
-                  active === name ? 'border-signal bg-signal text-ink' : 'border-white/15 text-soft hover:border-signal/60 hover:text-signal-text'
-                }`}
-              >
-                {name}
-                <span className={`ml-1.5 ${active === name ? 'text-ink/60' : 'text-muted'}`}>{n}</span>
-              </button>
+          <div className="-mx-5 mt-3 flex gap-1.5 overflow-x-auto px-5 [scrollbar-width:none] md:mx-0 md:grid md:gap-x-4 md:gap-y-2.5 md:overflow-visible md:px-0 lg:grid-cols-[170px_1fr]">
+            {extra && <ToolChip name={extra} n={hits ?? 0} on onClick={() => setFilter(null)} />}
+            {groups.map((g) => (
+              <Fragment key={g.label}>
+                <span className="shrink-0 self-center whitespace-nowrap pl-1 font-mono text-[11px] uppercase tracking-[0.08em] text-muted md:pl-0 lg:pt-0.5">{g.label}</span>
+                <span className="flex shrink-0 gap-1.5 md:flex-wrap">
+                  {g.tools.map((h) => (
+                    <ToolChip key={h.name} name={h.name} n={appCount.get(h.name) ?? 0} on={filter === h.name} onClick={() => pick(h.name)} />
+                  ))}
+                </span>
+              </Fragment>
             ))}
-            {tools.length > TOOLBOX_PREVIEW && (
-              <button type="button" onClick={() => setAllTools((v) => !v)} className="shrink-0 rounded-full px-3 py-1 font-mono text-[12px] text-signal-soft hover:underline">
-                {allTools ? 'Fewer' : `All ${tools.length} →`}
-              </button>
-            )}
           </div>
         </div>
 
         <div className="mt-6 grid gap-4 md:grid-cols-2">
           {main.map((a) => (
-            <AppCard key={a.id} app={a} active={active} onPick={pick} onOpen={setOpen} />
+            <AppCard key={a.id} app={a} active={active} label={filter} onPick={pick} onOpen={setOpen} />
           ))}
         </div>
 
         <p className="eyebrow mt-14 !text-muted">Earlier, at Riafy and beyond</p>
         <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {more.map((a) => (
-            <AppCard key={a.id} app={a} active={active} onPick={pick} onOpen={setOpen} compact />
+            <AppCard key={a.id} app={a} active={active} label={filter} onPick={pick} onOpen={setOpen} compact />
           ))}
         </div>
 
