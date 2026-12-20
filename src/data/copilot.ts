@@ -28,7 +28,7 @@ export const answers: Answer[] = [
     id: 'strongest',
     keywords: ['strongest', 'best', 'proud', 'voicenotes', 'react native', 'project', 'projects', 'work', 'impressive', 'shipped', 'product'],
     searched: 'case studies, experience',
-    text: 'Voicenotes. Athul designed and built it on his own, from first architecture to production in two weeks, and it now serves 100,000+ users. It reached #1 Product of the Week on Product Hunt and won a Golden Kitty. For scale inside a team, look at Buy Me a Coffee, where he leads the mobile app, including subscriptions and payments.',
+    text: 'Voicenotes. Athul designed and built it on his own, from first architecture to production in two weeks, and it now serves 1,000,000+ users. It reached #1 Product of the Week on Product Hunt and won a Golden Kitty. For scale inside a team, look at Buy Me a Coffee, where he leads the mobile app, including subscriptions and payments.',
     sources: [S.voicenotes, S.bmc, S.role],
   },
   {

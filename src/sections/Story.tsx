@@ -104,7 +104,7 @@ function Cards() {
             </p>
             <div className="mt-7 grid grid-cols-2 gap-x-8 gap-y-6 border-t border-ink/15 pt-6">
               {[
-                { v: <CountUp to={100} suffix="K+" />, l: 'users across the apps I lead' },
+                { v: <CountUp to={1} suffix="M+" />, l: 'users across the apps I lead' },
                 { v: <>2<span className="text-3xl"> wks</span></>, l: 'Voicenotes, architecture to production' },
                 { v: <CountUp to={20} suffix="+" />, l: 'production SDKs and integrations' },
                 { v: <>2</>, l: 'native watch apps: Apple Watch and WearOS' },
