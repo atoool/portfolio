@@ -11,7 +11,7 @@ const LightRays = lazy(() => import('@/components/reactbits/LightRays'));
 const DotGrid = lazy(() => import('@/components/reactbits/DotGrid'));
 
 const stats = [
-  { node: <CountUp to={100000} separator="," suffix="+" duration={2.2} />, label: 'users on apps I lead' },
+  { node: <CountUp to={1000000} separator="," suffix="+" duration={2.2} />, label: 'users on apps I lead' },
   { node: <span>#1</span>, label: 'Product Hunt, product of the week' },
   { node: <CountUp to={25} suffix="+" duration={1.6} />, label: 'production apps shipped' },
   { node: <CountUp to={7} suffix="+" duration={1.2} />, label: 'years in mobile' },

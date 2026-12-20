@@ -1,3 +1,4 @@
+import { screens } from '@/data/screens';
 import { useEffect, useState } from 'react';
 import ScrollStack, { ScrollStackItem } from '@/components/reactbits/ScrollStack';
 import ScrollReveal from '@/components/reactbits/ScrollReveal';
@@ -103,7 +104,7 @@ function Cards() {
             </p>
             <div className="mt-7 grid grid-cols-2 gap-x-8 gap-y-6 border-t border-ink/15 pt-6">
               {[
-                { v: <CountUp to={100} suffix="K+" />, l: 'users across the apps I lead' },
+                { v: <CountUp to={1} suffix="M+" />, l: 'users across the apps I lead' },
                 { v: <>2<span className="text-3xl"> wks</span></>, l: 'Voicenotes, architecture to production' },
                 { v: <CountUp to={20} suffix="+" />, l: 'production SDKs and integrations' },
                 { v: <>2</>, l: 'native watch apps: Apple Watch and WearOS' },
@@ -123,11 +124,11 @@ function Cards() {
             </div>
           </div>
           <div className="relative mx-auto flex h-[360px] w-full max-w-[420px] items-center justify-center md:h-[460px]" aria-hidden={false}>
-            <img src="/img/bmc2.webp" alt="Buy Me a Coffee app screen" loading="lazy" className="absolute left-0 top-12 w-[38%] -rotate-6 rounded-2xl shadow-2xl md:w-[36%]" />
-            <img src="/img/biolink1.webp" alt="Biolink app screen" loading="lazy" className="absolute bottom-6 right-0 w-[38%] rotate-6 rounded-2xl shadow-2xl md:w-[36%]" />
+            <img src={screens['buy-me-a-coffee'][1]} alt="Buy Me a Coffee app screen" loading="lazy" className="absolute left-0 top-12 w-[38%] -rotate-6 rounded-2xl shadow-2xl md:w-[36%]" />
+            <img src={screens['bio-link-app'][0]} alt="Biolink app screen" loading="lazy" className="absolute bottom-6 right-0 w-[38%] rotate-6 rounded-2xl shadow-2xl md:w-[36%]" />
             <div className="relative z-10">
               <TiltedCard
-                imageSrc="/img/vn2.webp"
+                imageSrc={screens['voicenotes-ai'][1]}
                 altText="Voicenotes app screen"
                 containerWidth={mobile ? 170 : 210}
                 containerHeight={mobile ? 255 : 315}

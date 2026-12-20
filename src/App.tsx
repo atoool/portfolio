@@ -6,6 +6,7 @@ import Hero from '@/sections/Hero';
 const Story = lazy(() => import('@/sections/Story'));
 const Craft = lazy(() => import('@/sections/Craft'));
 const Work = lazy(() => import('@/sections/Work'));
+const UnderTheHood = lazy(() => import('@/sections/UnderTheHood'));
 const Ask = lazy(() => import('@/sections/Ask'));
 const Contact = lazy(() => import('@/sections/Contact'));
 import { useCanHover, useReducedMotion } from '@/lib/hooks';
@@ -23,6 +24,7 @@ export default function App() {
           <Story />
           <Craft />
           <Work />
+          <UnderTheHood />
           <Ask />
           <Contact />
         </Suspense>

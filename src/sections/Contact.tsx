@@ -44,7 +44,7 @@ export default function Contact() {
 
       <div className="mx-auto grid max-w-7xl items-center gap-14 md:grid-cols-[1.2fr_0.8fr]">
         <AnimatedContent distance={40} duration={0.8}>
-          <p className="eyebrow">Chapter 07 · Contact</p>
+          <p className="eyebrow">Chapter 08 · Contact</p>
           <h2 className="mt-5 text-[clamp(36px,4.6vw,68px)] font-medium leading-[1] tracking-[-0.035em]">
             Have an ambitious product? <span className="serif-accent block text-[1.08em]">Let&apos;s give it momentum.</span>
           </h2>
