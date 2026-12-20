@@ -38,7 +38,7 @@ export default function Ask() {
     <section id="ask" className="relative px-5 py-24 md:px-10 md:py-36">
       <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.9fr_1.1fr]">
         <AnimatedContent distance={40} duration={0.8}>
-          <p className="eyebrow">Chapter 06 · Ask Athul</p>
+          <p className="eyebrow">Chapter 07 · Ask Athul</p>
           <h2 className="mt-5 text-[clamp(36px,5vw,68px)] font-medium leading-[1] tracking-[-0.035em]">
             The portfolio that <span className="serif-accent">answers back.</span>
           </h2>

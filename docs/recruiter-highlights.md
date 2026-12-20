@@ -1,132 +1,166 @@
-# What I built inside each app (draft for review)
+# What I built inside each app
 
-A draft list for a recruiter-facing section. Numbers run across all apps, so you can say which to drop.
-Evidence is in brackets. For Voicenotes, Buy Me a Coffee and Biolink, items come only from commits under
-your own names (athul, athulmohan1, atoool, Athul Mohan), not teammates'. PairPlay and WinDock have no git
-history, so they are read from their code and docs. The last group is guesswork and marked so.
+Generated from src/data/builds.ts by `node scripts/highlights.mjs`. Edit the data, not this file.
+Numbers run across all apps. Tech chips are in parentheses, evidence in brackets.
 
-Nothing here is on the site yet.
+## Voicenotes · Lead mobile engineer · 2024–now
 
-## Voicenotes (React Native, Expo, Kotlin) · 2024–2026
+Stack: React Native, Expo, TypeScript, Kotlin
 
-1. Native Android recorder: an Expo module running a foreground service (AudioRecord, 48 kHz WAV) that keeps recording in the background and keeps the audio if the app is killed [packages/native-recorder, VNRecordingForegroundService]
-2. Live transcription while recording, streamed over WebSocket, with speaker-labelled (diarized) text and automatic reconnect [VNLiveTranscribeClient, LiveDiarizedTranscript]
-3. Recordings of up to 2 hours: auto-split segments, limits per plan, recovery of interrupted sessions and pause during phone calls [native-recorder segment policy, BottomBarContext]
-4. Silence detection with notifications, audio-device switching and capture-stall detection on Android [VNRecordingForegroundService]
-5. AAC encoding plus a native audio-duration module for faster handling of long files [packages/audio-duration]
-6. Background uploads through a native module, with progress and completion notifications, retry and an offline queue [packages/background-upload, uploadAudioFb]
-7. Offline-first storage: recordings in SQLite, a slimmed persisted Redux store, offline playback, and a cache screen to re-upload missed recordings [expo-sqlite, CachedRecordingsScreen]
-8. Voicenotes Keyboard: a full Android keyboard (IME) with voice dictation, 100+ languages, remembered words, translation, Gboard-style haptics and a live waveform [android/heliboard-engine, packages/ime-bridge, plugins/withVoicenotesIme]
-9. Android home-screen widget for quick record and search [plugins/withHomeWidget]
-10. Share into Voicenotes from other apps (audio, files, text), including large-file native copy [packages/share-receiver, SharedFilesContext]
-11. Wear OS sign-in handoff from phone to watch [packages/wear-token-bridge]
-12. Apple Watch "Start recording" complications and Siri commands that add text notes [commits: watch complications, "siri commands working now"]
-13. Ask AI: chat with your notes, with streamed answers, chat history, voice questions and links back to source notes [src/app/ask, AIModal]
-14. AI creations: summaries, custom prompts and regenerating titles and transcripts, driven by a realtime Firebase status listener [custom-prompt, useFirebaseRecordingListener]
-15. Search with history and custom local ranking, in a full-screen search view [search, ranking utility]
-16. Tags, sub-notes and related notes, with drag-to-reorder [add-tags, reorder-tags, edit-tag]
-17. Google and Outlook calendar integration: meetings, attendees and upcoming-meeting notifications [ConnectCalendarSheet, calendar]
-18. Import audio, PDF and Markdown notes; export summaries and transcripts as branded PDFs [expo-print, marked, import notes]
-19. Subscriptions with RevenueCat: weekly and annual plans, free trials, Google Play plan upgrades with proration, restore, and free-tier limits [react-native-purchases, PricingComponent]
-20. Sign-in with Google and WhatsApp OTP (with country codes), secure token storage and session timeout [expo-secure-store, auth]
-21. Onboarding with a demo recording and a new sign-up flow [onboarding]
-22. Growth and analytics: PostHog, AppsFlyer, Facebook and TikTok SDKs, Apple Search Ads and Firebase Analytics [package.json]
-23. Crash reporting with Sentry (including Android symbol upload), a global JS error handler, and fixes for ANRs and Android 12/13 splash crashes [Sentry Gradle plugin, appLogger]
-24. Releases with EAS Build, Submit and OTA updates, plus config plugins that automate native setup at prebuild; shipped versions 1.6 to 1.10 [eas.json, plugins/]
-25. Dark mode, switchable app icons and themed Android navigation bar [packages/theme-preference, expo-dynamic-app-icon]
-26. Migrated playback from expo-av to expo-audio and cut memory use on long notes [commits]
-27. Jest tests for audio and recording utilities [jest.utils.config.js, src/app/__tests__]
+1. Background recorder that keeps going when the app is closed and survives being killed (Kotlin, Foreground Service, AudioRecord, Expo Modules) [packages/native-recorder, VNRecordingForegroundService]
+2. Live transcription while recording, with speaker labels and automatic reconnect (WebSocket, OkHttp, Kotlin) [VNLiveTranscribeClient, LiveDiarizedTranscript]
+3. Recordings up to 2 hours: auto-split segments, per-plan limits, recovery, pause on phone calls (Kotlin, Expo Modules, Redux Toolkit) [native-recorder segment policy, BottomBarContext]
+4. Silence alerts, audio-device switching and stalled-capture detection (Kotlin, Notifee, AudioRecord) [VNRecordingForegroundService]
+5. AAC encoding and a native audio-duration reader for long files (MediaCodec, MediaMuxer, Expo Modules) [packages/audio-duration, AAC encoding commit]
+6. Background uploads with progress notifications, retry and an offline queue (WorkManager, Kotlin, Firebase) [packages/background-upload, uploadAudioFb]
+7. Offline-first notes: local database, offline playback, re-upload of missed recordings (expo-sqlite, Redux Persist, NetInfo) [expo-sqlite, CachedRecordingsScreen]
+8. Voicenotes Keyboard: a full Android keyboard with voice dictation in 100+ languages, translation and haptics (Kotlin, Android IME, HeliBoard, WebSocket) [android/heliboard-engine, packages/ime-bridge, plugins/withVoicenotesIme]
+9. Android home-screen widget for quick record and search (Kotlin, App Widgets, Expo Config Plugins) [plugins/withHomeWidget]
+10. Share audio, files and text into Voicenotes from any app (Kotlin, Android Intents, Expo Modules) [packages/share-receiver, SharedFilesContext]
+11. Wear OS app: phone-to-watch sign-in, Tiles with play, pause, stop and record, and record complications (Wear OS, Jetpack Compose, Wear Tiles, Complications, Data Layer API) [packages/wear-token-bridge, vn-wearapp]
+12. Ask AI: chat with your notes, streamed answers, history, voice questions, links to sources (React Native, Streaming API, expo-audio) [src/app/ask, AIModal]
+13. AI summaries and custom prompts, with live processing status (Firebase Realtime Database, React Query) [custom-prompt, useFirebaseRecordingListener]
+14. Search with history and custom ranking (React Query, Reanimated) [search, ranking utility]
+15. Tags, sub-notes and related notes, with drag to reorder (Draggable FlatList, Gesture Handler) [add-tags, reorder-tags]
+16. Google and Outlook calendar sync with meeting notifications (Google Calendar, Outlook, OAuth, Notifee) [ConnectCalendarSheet, calendar]
+17. Import audio, PDF and Markdown; export branded PDFs (expo-print, marked, Document Picker) [expo-print, marked, import notes]
+18. Moved audio off the deprecated expo-av to expo-audio and cut memory use on long notes (expo-audio) [migration commits]
+19. Subscriptions: weekly and annual plans, free trials, Play upgrades with proration, restore (RevenueCat, StoreKit, Google Play Billing) [react-native-purchases, PricingComponent]
+20. Sign-in with Google and WhatsApp OTP, secure token storage, session timeout (Google Sign-In, expo-secure-store, JWT) [auth, expo-secure-store]
+21. Onboarding with a demo recording (Expo Router, Lottie) [onboarding]
+22. Growth and product analytics (PostHog, AppsFlyer, Firebase Analytics, Facebook SDK, TikTok SDK, Apple Search Ads) [package.json]
+23. Crash reporting, global error handling, ANR and crash fixes (Sentry, Kotlin) [Sentry Gradle plugin, appLogger]
+24. Releases with cloud builds and over-the-air updates; native setup automated at prebuild (EAS Build, EAS Update, Expo Config Plugins) [eas.json, plugins/]
+25. Dark mode, switchable app icons, themed Android navigation bar (Expo Modules, Kotlin) [packages/theme-preference, expo-dynamic-app-icon]
+26. Unit tests for audio and recording logic (Jest) [jest.utils.config.js, src/app/__tests__]
 
-## Buy Me a Coffee (React Native, Expo) · lead mobile engineer, 2022–2026
+## Buy Me a Coffee · Lead mobile engineer · 2022–now
 
-28. Creator posts: text, image gallery and audio posts, polls with live results, scheduled posts and members-only posts that lead to payment [posts, gallery, polls]
-29. Audio posts with an editor and a background player: mini player, queue and ordered playback commands [AudioEditorScreen, PlayerContext]
-30. Comments and replies with video replies (up to 60 s, 200 MB), upload progress and cancel, HEIC-to-JPG and WebM-to-MP4 conversion [HomeCoffeeComments, FullScreenVideoPlayer]
-31. Realtime messaging between creators and supporters: unread counts, read receipts, search, file opening [message screens]
-32. Creator dashboard: earnings, recent supporters and filters by transaction type and period [HomeScreen]
-33. Follow and followers, explore creators and creator search [follow feature, ExploreCreatorsScreen]
-34. Monthly support (recurring donation) option and subscription products [commits: "recurring_donation", subscription id]
-35. Sign-in with email OTP and reCAPTCHA, Google Sign-In, 2FA, OTP autofill and Firebase App Check [LoginScreen, SignUpOtpScreen]
-36. Device fingerprinting for fraud and account security [Fingerprint "sealed" integration]
-37. Push notifications with custom sounds and deep links into the right screen [notification commits]
-38. Localisation in English and Spanish [localisation strings]
-39. Moved the app to React Native's New Architecture and Expo SDK 54: native iOS menus, replaced sheets and menus that broke, edge-to-edge Android [@react-native-menu/menu, Podfile, app.json]
-40. Performance: FlatList to FlashList (including v2), smaller fonts, image caching [flashlist commits]
-41. Likes, comment editing and deleting, emoji picker, and reporting of posts and creators [CommentScreen, PostReportScreen, CreatorReportScreen]
-42. Share cards with Open Graph previews for creator pages [CoffeeShareScreen]
-43. App Store privacy manifest and permission texts, with EAS Build and Submit releases [PrivacyInfo.xcprivacy, eas.json]
+Stack: React Native, Expo, TypeScript
 
-## Biolink (React Native, Expo) · 2022–2026
+27. Creator posts: galleries, audio posts, polls with live results, scheduled and members-only posts (React Native, React Query, FlashList) [posts, gallery, polls]
+28. Audio posts with an editor and a background player, mini player and queue (react-native-track-player, React Context) [AudioEditorScreen, PlayerContext]
+29. Video replies in comments (60 s, 200 MB) with upload progress, cancel and HEIC/WebM conversion (ffmpeg-kit, expo-video, Axios) [HomeCoffeeComments, FullScreenVideoPlayer]
+30. Realtime messaging with unread counts, read receipts and search (FlashList, React Query) [message screens]
+31. Creator dashboard: earnings, recent supporters, filters (React Query, UIMenu) [HomeScreen]
+32. Follow and followers, explore and search creators (React Query, Reanimated) [follow feature, ExploreCreatorsScreen]
+33. Monthly support and subscription products (Recurring payments, React Query) [recurring_donation, subscription id]
+34. Email OTP with reCAPTCHA, Google Sign-In, 2FA and OTP autofill (reCAPTCHA, Google Sign-In, Firebase App Check) [LoginScreen, SignUpOtpScreen]
+35. Device fingerprinting for fraud and account security (Fingerprint Pro) [sealed fingerprint integration]
+36. Push notifications with custom sounds and deep links (Expo Notifications, Deep links) [notification commits]
+37. English and Spanish localisation (i18n-js, expo-localization) [localisation strings]
+38. Moved to the New Architecture and Expo SDK 54: native iOS menus, edge-to-edge Android (New Architecture, Expo SDK, react-native-menu) [Podfile, app.json, @react-native-menu/menu]
+39. Faster lists and lighter assets (FlashList, FastImage, Firebase Performance) [FlatList to FlashList commits]
+40. Likes, comment editing, emoji picker, post and creator reporting (React Native, React Query) [CommentScreen, PostReportScreen]
+41. Share cards with link previews for creator pages (Open Graph, react-native-share) [CoffeeShareScreen]
+42. App Store privacy manifest, permissions and store releases (EAS Build, EAS Submit, Privacy Manifest) [PrivacyInfo.xcprivacy, eas.json]
 
-44. Sign-up and onboarding with username check and celebration animation; sign-in with Google, Apple and Facebook (with App Tracking Transparency) and reCAPTCHA [signup flow, onboardv2]
-45. Link management: add, edit and drag-to-reorder links and social links, including TikTok, Pinterest and Reddit [links, social modules]
-46. Page modules: embeds, articles with a rich-text editor, contact and story blocks [embed, article modules, TipTap]
-47. Themes: preset and custom themes, animated gradients, custom backgrounds, stock video backgrounds via Coverr, seasonal themes and a colour picker [themes, coverr integration]
-48. QR codes for the profile: generate, download, save to Photos and share [react-native-qrcode-svg, QR commits]
-49. Stats: analytics charts with lazy loading and a visitor-region map, with memory leaks fixed [stats screen]
-50. Subscribers: list subscribers and send them email [subscribers feature]
-51. Pro plan upgrade and pricing [price plan, upgrade commits]
-52. Push notifications that open the right screen [notification API and redirect]
-53. Version check with soft updates, OTA updates, in-app review and Remote Config [version check, expo-updates, store review]
-54. Error boundary and offline handling [error boundary, network snackbar]
-55. Expo SDK upgrades with pinned EAS build images [eas.json, SDK 57]
+## Buy Me a Coffee web · Web engineer · 2022–2023
 
-## PairPlay (Swift, Kotlin, Node.js) · watch-together app, 2026, in progress
+Stack: PHP, CodeIgniter, Tailwind CSS, jQuery
 
-56. Native iOS app in SwiftUI (about 42,000 lines), plus a Kotlin and Jetpack Compose Android version and a Node.js backend [pairplay-swift, pairplay-android, pairplay-backend]
-57. Synced playback for everyone in a room: play, pause and seek over WebSockets [WebSocketManager, sync events]
-58. Watch YouTube, direct, HLS and DASH links, plus local files streamed peer-to-peer over WebRTC [RoomMediaWebRTCSession]
-59. VLC-based decoder for video formats the system player can't open [PPVLCMediaDecoder, MobileVLCKit]
-60. In-room video calls with Agora, and a Hold to Talk design with a server-side speaking lease [NativeAgoraVideoCallView, PUSH_TO_TALK_UX_V1]
-61. Live emoji reactions with burst and Lottie animations [ReactionBurstView, PremiumReactionLottie]
-62. Public and private rooms, invite links, room codes and device pairing [RoomInviteLink, PairingFlow, LobbyLane]
-63. iOS Share Extension to send a video into PairPlay [PairPlayShareExtension]
-64. Jellyfin and Jellyseerr integration for personal media libraries, with Keychain storage [JellyfinAPIClient, SeerrStore]
-65. Backend auth: Sign in with Apple (with nonce check), Google, and email with scrypt-hashed passwords and reset codes [pairplay-backend/API.md]
-66. Monetisation with RevenueCat, StoreKit and Superwall paywalls [MonetizationManager, SuperwallManager]
-67. Android: encrypted session storage and Room-backed history [pairplay-android/README.md]
-68. Unit, UI and integration tests, an accessibility audit, and architecture, UX and pricing docs [PairPlayTests, PairPlayUITests, docs/product]
+43. Lifetime membership: levels, payment modal, dashboard card, sold-out handling (PHP, CodeIgniter, Tailwind CSS) [membership/levels.php, lifetime commits]
+44. Pause membership: pause periods for creators and paused-level views for supporters (PHP, jQuery) [membership/settings.php, pause commits]
+45. Extras shop: create digital products with image sliders, listings, sold-out states (PHP, Tailwind CSS, Summernote) [creator-dashboard/extras]
+46. Orders and claims: search, filters, CSV download, refunds including multiple refunds (PHP, jQuery) [claims-in-listing.php, refund commits]
+47. Webhooks v2 for developers: secrets, send-test events, event log and resend (Webhooks, REST, PHP) [dashboard_webhook_settings_v2.php, Webhooks.php]
+48. Creator page: post and album gallery redesign, likes, comment replies, top supporters (Tailwind CSS, jQuery) [creator-page/index.php, gallery]
+49. Wishlist: featured items and reordering (PHP, jQuery) [wishlist-featured.php]
+50. Create button and post editor for posts, audio and galleries, with drafts (Summernote, jQuery) [create commits, gallery/new/create.php]
+51. Payouts, saved cards and blocked-supporter management (Payoneer, PHP, jQuery) [settings/payout.php, save card commits]
+52. Accessible support payment modal and cross-browser fixes (Accessibility, Tailwind CSS) [payment modal commits]
 
-## WinDock (Swift, macOS) · Windows apps on Apple Silicon, 2026, local build
+## Biolink · Mobile engineer · 2022–now
 
-69. Native macOS app (SwiftUI, Swift 6) that installs and runs Windows x86 and x64 programs on Apple Silicon through Wine and Rosetta [Sources/WinDockApp, WinDockCore]
-70. Installs EXE, MSI, BAT and multi-file installers and portable apps, each in its own virtual C: drive [Library.swift, WineSession.swift]
-71. Downloads Wine, DXVK and the DirectX helper with SHA-256 checks [Runtime.swift, LegacyDirectX.swift]
-72. Direct3D 10/11 support through DXVK on MoltenVK and Metal, proven with C probe programs that check rendered pixels [feasibility/d3d11_probe.c]
-73. Fixed .NET apps failing to start by making Wine Mono available inside locked-down drives [PROGRESS.md, mono_probe.c]
-74. Running-job activity, cancellation, session logs and save backup and restore per title [Saves.swift, WineSession.swift]
-75. Tests: Swift core tests including live Wine runs, and XCUITest runs through the real macOS file picker [Tests/WinDockCoreTests, WinDockUITests]
-76. Product, design and feasibility docs that compare CrossOver, Whisky and Porting Kit [PRODUCT.md, DESIGN.md, PROGRESS.md]
+Stack: React Native, Expo, TypeScript, MobX
 
-## Other apps: my guesses (please confirm or strike)
+53. Onboarding with username check; sign-in with Google, Apple and Facebook (Google Sign-In, Sign in with Apple, Facebook SDK, App Tracking Transparency, reCAPTCHA) [signup flow, onboardv2]
+54. Add, edit and drag-to-reorder links and social links (TikTok, Pinterest, Reddit) (Draggable FlatList, React Hook Form, Yup) [links, social modules]
+55. Page blocks: embeds, articles with a rich-text editor, contact, stories (TipTap, WebView) [embed, article modules]
+56. Themes: custom themes, animated gradients, video backgrounds, colour picker (Reanimated, Linear Gradient, Coverr API) [themes, coverr integration]
+57. Profile QR codes: generate, download, save, share (react-native-qrcode-svg, Media Library) [QR commits]
+58. Stats charts and a visitor-region map (Chart Kit, WebView) [stats screen]
+59. Subscribers list and email to subscribers (React Query) [subscribers feature]
+60. Pro plan upgrade and pricing (WebBrowser, React Query) [price plan commits]
+61. Push notifications that open the right screen (Expo Notifications, Deep links) [notification API]
+62. Version check, soft updates, OTA updates, in-app review, remote config (EAS Update, Firebase Remote Config, Store Review) [version check, expo-updates]
+63. Error boundary and offline handling (NetInfo) [error boundary commit]
 
-These are guesses from each app's name, the site descriptions and the old screenshots. I found no code for them.
+## PairPlay · Solo · iOS, Android, backend · 2026 · In progress
 
-Wellness suite (Riafy: fasting, fitness, mindfulness, sleep)
-77. One shared React Native codebase powering several branded wellness apps
-78. Fasting timer with plans, progress history and reminders
-79. Workout and course players with video lessons and progress tracking
-80. Subscriptions and paywalls on Android and iOS
-81. Android TV versions with remote-control (D-pad) navigation
+Stack: Swift, SwiftUI, Kotlin, Node.js
 
-VCare Car Wash
-82. Booking flow: choose car, package and add-ons, pick a slot, confirm
-83. Booking history and status updates through push notifications
-84. Online payment at checkout
+64. Native iOS app (about 42,000 lines), Android app and backend, all built by me (SwiftUI, Kotlin, Jetpack Compose, Node.js) [pairplay-swift, pairplay-android, pairplay-backend]
+65. Synced play, pause and seek for everyone in a room (WebSocket, Swift, Node.js) [WebSocketManager, sync events]
+66. Watch YouTube, HLS and DASH links, or local files streamed peer-to-peer (WebRTC, AVFoundation, HLS) [RoomMediaWebRTCSession]
+67. Decoder for video formats the system player cannot open (MobileVLCKit, Objective-C) [PPVLCMediaDecoder]
+68. In-room video calls and a Hold to Talk design (Agora, AVFoundation) [NativeAgoraVideoCallView]
+69. Live emoji reactions with animations (SwiftUI, Lottie) [ReactionBurstView]
+70. Public and private rooms, invite links, room codes, device pairing (Deep links, SwiftUI) [RoomInviteLink, PairingFlow]
+71. Share Extension to send a video into a room (Share Extension, App Groups) [PairPlayShareExtension]
+72. Jellyfin and Jellyseerr libraries inside the app (REST, Keychain) [JellyfinAPIClient, SeerrStore]
+73. Sign in with Apple, Google and email, with hashed passwords (Sign in with Apple, Google Sign-In, scrypt) [pairplay-backend/API.md]
+74. Paywalls and subscriptions (RevenueCat, StoreKit, Superwall) [MonetizationManager, SuperwallManager]
+75. Android: encrypted sessions and local history (Kotlin, Room, Jetpack Compose) [pairplay-android/README.md]
+76. Unit, UI and integration tests, plus an accessibility audit (XCTest, XCUITest, Accessibility) [PairPlayTests, PairPlayUITests]
 
-Nesto Dubai (grocery e-commerce)
-85. Product catalogue with categories, search and offers
-86. Cart, checkout and payment, with delivery slots
-87. Order tracking with push notifications
-88. Staff apps for store pickers (pick lists, barcode scanning) and workers (shifts and tasks)
+## WinDock · Solo · macOS · 2026 · In progress
 
-NaviGO (AR indoor navigation)
-89. AR wayfinding on the camera view, with arrows to a chosen shop
-90. Web dashboard to map floors, place destinations and see visitor stats
+Stack: Swift, SwiftUI, Wine, Metal
 
-UniqueAutoCorp
-91. Customer site to browse cars, compare them and book test drives
-92. Admin console to manage cars, leads and bookings
+77. Mac app that installs and runs Windows programs on Apple Silicon (Swift, SwiftUI, Wine, Rosetta) [Sources/WinDockApp, WinDockCore]
+78. Installs EXE, MSI, BAT and portable apps, each in its own virtual drive (Swift, Wine) [Library.swift, WineSession.swift]
+79. Verified downloads of runtimes and graphics layers (SHA-256, Swift) [Runtime.swift, LegacyDirectX.swift]
+80. Direct3D 10/11 games on Metal, proven with C test programs (DXVK, MoltenVK, Metal, C) [feasibility/d3d11_probe.c]
+81. Fixed .NET apps failing to start under Wine (Wine Mono, C) [PROGRESS.md, mono_probe.c]
+82. Activity, cancel, session logs, save backup and restore (Swift, SwiftUI) [Saves.swift, WineSession.swift]
+83. Tests that run real Windows programs and drive the real file picker (XCTest, XCUITest, LLVM MinGW) [Tests/WinDockCoreTests, WinDockUITests]
 
-App listing console (Riafy)
-93. Internal web console to manage the company's app listings and content
+## Wellness suite · Mobile engineer · Riafy · Riafy
+
+Stack: React Native, Android TV
+
+84. One codebase behind several branded wellness apps (React Native)
+85. Fasting timer with plans, history and reminders (React Native, Local notifications)
+86. Workout and course players with video lessons and progress (react-native-video)
+87. Subscriptions and paywalls on Android and iOS (In-app purchases)
+88. Android TV versions with remote-control navigation (Android TV, D-pad focus)
+
+## VCare Car Wash · Mobile engineer · Riafy · Riafy
+
+Stack: React Native
+
+89. Booking flow: car, package, add-ons, time slot, confirm (React Native, React Navigation)
+90. Booking status updates through push notifications (Firebase Cloud Messaging)
+91. Online payment at checkout (Payment gateway)
+
+## Nesto Dubai · Mobile engineer · Riafy · Riafy
+
+Stack: React Native
+
+92. Product catalogue with categories, search and offers (React Native, FlatList)
+93. Cart, checkout, payment and delivery slots (React Native, Payment gateway)
+94. Order tracking with push notifications (Firebase Cloud Messaging)
+95. Staff apps for store pickers (barcode scanning) and workers (shifts) (Barcode scanning, React Native)
+
+## NaviGO · Engineer · AR + web
+
+Stack: AR, React
+
+96. AR arrows that guide you to a chosen shop (ARCore, ARKit)
+97. Web dashboard to map floors and see visitor stats (React, Maps)
+
+## App listing console · Engineer · Riafy · Riafy
+
+Stack: React
+
+98. Internal console to manage the company’s app listings and content (React, Admin console)
+
+## Beyond code
+
+99. Platform upgrades: Expo SDK upgrades and the move from the old React Native architecture to the New Architecture, across Voicenotes, Buy Me a Coffee and Biolink. (Expo SDK, New Architecture)
+100. Store ownership: Full App Store and Google Play ownership: releases, review, store listings and ongoing maintenance. (App Store Connect, Google Play Console)
+101. Analytics follow-up: Reading release analytics and crash data after every launch, and following up on what they show. (Firebase Analytics, PostHog, Sentry)
+102. Team leadership: Leading the team on Voicenotes maintenance and feature work. (Leadership)
+103. Mentoring: Mentoring interns through their first production features. (Mentoring)
+104. AI-assisted workflow: Codex, Claude and Cursor in daily use, with review on everything they write. (Codex, Claude, Cursor)

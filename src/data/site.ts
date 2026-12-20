@@ -40,8 +40,9 @@ export const chapters = [
   { n: '03', title: 'Scale', q: 'Can he carry a product?', href: '#scale' },
   { n: '04', title: 'Craft', q: 'How deep does he go?', href: '#craft' },
   { n: '05', title: 'Work', q: 'Show me.', href: '#work' },
-  { n: '06', title: 'Ask Athul', q: 'Can I skip the scrolling?', href: '#ask' },
-  { n: '07', title: 'Contact', q: 'What do I do next?', href: '#contact' },
+  { n: '06', title: 'Under the hood', q: 'What exactly did he build?', href: '#hood' },
+  { n: '07', title: 'Ask Athul', q: 'Can I skip the scrolling?', href: '#ask' },
+  { n: '08', title: 'Contact', q: 'What do I do next?', href: '#contact' },
 ];
 
 export const featured = [
